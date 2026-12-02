@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WB Rune</title>
+<link rel="icon" type="image/png" href="/assets/app-icon.png">
+<meta name="wb-theme" content="__WB_THEME__">
+<meta name="wb-home" content="__WB_HOME__">
+<meta name="wb-workspace" content="__WB_WORKSPACE__">
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+
+<header id="topbar">
+  <button class="brand" id="brand-home" title="返回主页" aria-label="返回主页">
+    <span class="mark" id="brand-mark">
+      <span class="rune-symbol" aria-hidden="true"></span>
+      <span class="rune-word">WB RUNE</span>
+    </span>
+    <span class="v">0.3</span>
+  </button>
+  <button class="icon-btn" id="collapse-btn" aria-controls="sidebar" aria-label="切换侧栏" title="收起侧边栏 ⌘B">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
+    </svg>
+  </button>
+  <nav id="tabs" aria-label="已打开的会话"></nav>
+  <button class="icon-btn" id="theme-btn" aria-label="外观" title="外观"></button>
+  <button class="icon-btn" id="open-web" aria-label="在浏览器中打开" title="在浏览器中打开">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <path d="M6.5 3.5H3.5v9h9v-3"/><path d="M9 3h4v4"/><path d="M13 3 7.5 8.5"/>
+    </svg>
+  </button>
+  <button class="icon-btn" id="command-btn" title="命令面板 ⌘K" aria-label="命令面板">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.1"/><path d="m10 10 3.4 3.4"/></svg>
+  </button>
+  <button class="icon-btn" id="help-btn" title="快捷键 ⌘/" aria-label="快捷键">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.7"/><path d="M6.4 6.4a1.6 1.6 0 1 1 2.1 1.5c-.5.2-.5.6-.5 1.1m0 1.3v.9"/></svg>
+  </button>
+</header>
+
+<div id="shell">
+  <aside id="sidebar">
+    <div class="side-top">
+      <button id="new-chat" class="nav-item">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12.5V4.5A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5v8a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 12.5Z"/>
+          <path d="M6.2 8h3.6"/>
+        </svg>
+        <span>主页</span>
+      </button>
+      <button id="search-sess" class="nav-item">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="7" cy="7" r="4.2"/><path d="M10.3 10.3 13.5 13.5"/>
+        </svg>
+        <span>搜索会话</span>
+      </button>
+      <button id="new-chat-2" class="nav-item">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11.5 2.8 13.2 4.5 5.6 12.1l-2.4.7.7-2.4Z"/>
+        </svg>
+        <span>新建会话</span>
+      </button>
+      <button id="new-project" class="nav-item" title="打开文件夹作为项目 ⇧⌘O">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h2.6l1.3 1.5h5A1.5 1.5 0 0 1 14 7v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 12z"/>
+          <path d="M8 8.2v3.2M6.4 9.8h3.2"/>
+        </svg>
+        <span>打开项目</span>
+      </button>
+    </div>
+
+    <div class="side-sect">
+      <span class="sect-ico">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11.5 2.8 13.2 4.5 5.6 12.1l-2.4.7.7-2.4Z"/>
+        </svg>
+      </span>
+      <span>会话</span>
+      <button type="button" class="icon-btn" id="delete-sessions" title="批量删除会话" aria-label="批量删除会话">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2.5 4.5h11M6 4.5V2.8h4v1.7M3.8 4.5l.6 8.3a.9.9 0 0 0 .9.8h5.4a.9.9 0 0 0 .9-.8l.6-8.3M6.5 7.2v3.7m3-3.7v3.7"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="sess-search" hidden>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <circle cx="7" cy="7" r="4.2"/><path d="M10.3 10.3 13.5 13.5"/>
+      </svg>
+      <input id="sess-q" aria-label="搜索会话" placeholder="搜索标题、路径或 ID…" autocomplete="off" spellcheck="false">
+      <button id="sess-q-clear" title="清除">×</button>
+    </div>
+
+    <div id="sessions"></div>
+
+    <div class="side-foot">
+      <div class="avatar" id="avatar" aria-hidden="true">·</div>
+      <div class="who">
+        <div class="nm" id="acct-name">正在检查账号</div>
+        <div class="sub"><span class="gem">◆</span><span id="spent">本地记录 0.00</span></div>
+      </div>
+      <button class="login-btn" id="login-btn" hidden>登录</button>
+      <button class="icon-btn" id="reconnect-btn" aria-label="重新连接" title="重新连接">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M13 2.5V5h-2.5"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div id="crumb">
+      <span id="crumb-sess">新会话</span>
+      <button class="icon-btn dots" id="session-actions" title="会话操作" aria-label="会话操作" hidden>···</button>
+      <span class="sp"></span>
+      <span id="ctx"></span>
+      <span id="status" role="status">连接中…</span>
+      <button class="icon-btn" id="files-btn" title="项目文件 ⇧⌘E" aria-label="项目文件" aria-controls="file-pane">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2.3 5v7.6h11.4V5.7h-6L6.3 4H3.4A1.1 1.1 0 0 0 2.3 5Z"/><path d="M2.4 7.4h11.2"/></svg>
+      </button>
+    </div>
+
+    <section id="messages" aria-label="会话消息" hidden>
+      <div id="thread"></div>
+    </section>
+    <button id="latest-btn" class="btn-ghost" hidden>↓ 返回最新消息</button>
+
+    <div id="empty" aria-label="开始对话">
+      <div class="wm" id="empty-wm" aria-hidden="true">
+        <span class="rune-symbol"></span>
+        <span class="rune-word">WB RUNE</span>
+      </div>
+      <div class="tip">正在连接官方 CLI…</div>
+    </div>
+
+    <footer id="composer">
+      <div id="composer-in">
+        <div id="box">
+          <div id="attachments"></div>
+          <textarea id="input" rows="1" aria-label="消息" placeholder="随便问点什么…  / 可查看命令   @ 可添加上下文…"></textarea>
+          <div class="bar">
+            <button class="bar-btn" id="attach-btn" aria-label="添加附件" title="添加附件（也可拖拽或粘贴图片）">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M8 3v10M3 8h10"/>
+              </svg>
+            </button>
+            <div class="sep"></div>
+            <button class="bar-btn" id="mode-btn" title="权限模式">Build <span class="cv">▾</span></button>
+            <button class="bar-btn" id="model-btn" title="切换模型">
+              <span class="nm" id="model-name">加载中</span>
+              <span class="rate none" id="model-rate"></span>
+              <span class="cv">▾</span>
+            </button>
+            <button class="bar-btn" id="think-btn" title="思考能力">默认 <span class="cv">▾</span></button>
+            <button id="send" disabled title="发送" aria-label="发送">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 12.5v-9M4 7l4-3.5L12 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="foot">
+          <button id="proj-btn" class="proj-chip" title="切换项目 / 工作目录">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h2.6l1.3 1.5h5A1.5 1.5 0 0 1 14 7v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 12z"/>
+            </svg>
+            <span id="proj-name">Documents</span><span class="cv">▾</span>
+          </button>
+          <span class="sp"></span>
+          <span id="proj-path"></span>
+        </div>
+      </div>
+    </footer>
+  </main>
+  <aside id="file-pane" aria-labelledby="file-pane-title" hidden>
+    <header><span id="file-pane-title">项目文件</span><span class="sp"></span>
+      <button class="icon-btn" id="file-reveal" title="在访达打开" aria-label="在访达打开">↗</button>
+      <button class="icon-btn" id="files-close" title="关闭文件面板" aria-label="关闭文件面板">×</button>
+    </header>
+    <div class="file-location"><button class="icon-btn" id="files-up" title="上一级" aria-label="上一级">↑</button><span id="files-path"></span></div>
+    <input id="files-query" type="search" placeholder="筛选当前目录…" aria-label="筛选当前目录">
+    <div id="files-list"></div>
+    <section id="file-preview" hidden></section>
+  </aside>
+</div>
+
+<div class="pop" id="model-pop">
+  <div class="pop-search">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/>
+    </svg>
+    <input id="model-filter" aria-label="搜索模型" placeholder="搜索模型…" autocomplete="off" spellcheck="false">
+  </div>
+  <div class="pop-list" id="model-list"></div>
+</div>
+
+<div class="pop" id="mode-pop"><div class="pop-list" id="mode-list"></div></div>
+<div class="pop" id="think-pop"><div class="pop-list" id="think-list"></div></div>
+
+<div class="pop" id="cwd-pop">
+  <div class="cwd-path">
+    <button class="up" id="cwd-up" title="上一级" aria-label="上一级">↑</button>
+    <span class="p" id="cwd-cur">/</span>
+  </div>
+  <div class="pop-list" id="cwd-list"></div>
+  <div class="cwd-foot">
+    <button class="btn-ghost" id="cwd-home">个人目录</button>
+    <button class="btn-ghost" id="cwd-native">浏览…</button>
+    <button class="btn-primary" id="cwd-pick">使用此目录</button>
+  </div>
+</div>
+
+<div class="pop" id="cmd-pop"><div class="pop-list" id="cmd-list"></div></div>
+<div class="pop" id="action-pop"><div class="pop-list"></div></div>
+<dialog id="switcher" aria-labelledby="switcher-title">
+  <header><h2 id="switcher-title">命令面板</h2><button class="icon-btn" id="switcher-close" aria-label="关闭面板">×</button></header>
+  <input id="switcher-query" type="search" aria-label="搜索命令" placeholder="搜索操作或快捷键…">
+  <div id="switcher-list"></div>
+</dialog>
+<dialog id="session-dialog" aria-labelledby="session-dialog-title">
+  <form id="session-form">
+    <h2 id="session-dialog-title"></h2>
+    <p id="session-dialog-detail"></p>
+    <input id="session-name" aria-label="会话名称" maxlength="120" autocomplete="off">
+    <label id="session-delete-select" hidden><input type="checkbox" id="session-delete-all"> 全选当前列表</label>
+    <div id="session-delete-list" aria-label="选择要删除的会话" hidden></div>
+    <footer><button type="button" class="btn-ghost" id="session-cancel">取消</button><button type="submit" class="btn-primary" id="session-confirm"></button></footer>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<input type="file" id="file-input" multiple hidden accept="image/*,.txt,.md,.json,.csv,.log,.py,.js,.ts,.tsx,.jsx,.rs,.go,.java,.c,.cpp,.h,.css,.html,.yml,.yaml,.toml,.sh,.sql">
+
+<script defer src="/assets/core.js"></script>
+<script defer src="/assets/models.js"></script>
+<script defer src="/assets/sessions.js"></script>
+<script defer src="/assets/conversation.js"></script>
+<script defer src="/assets/pickers.js"></script>
+<script defer src="/assets/theme.js"></script>
+<script defer src="/assets/workbench.js"></script>
+<script defer src="/assets/app.js"></script>
+</body>
+</html>

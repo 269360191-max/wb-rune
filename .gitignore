@@ -1,0 +1,12 @@
+.DS_Store
+/target/
+/dist/
+/shots/
+/docs/PRODUCT.md
+/docs/controls-audit.txt
+/Resources/fonts/OpenMono-*.ttf
+.env
+.env.*
+*.log
+*.sqlite
+*.sqlite-*
