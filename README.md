@@ -4,6 +4,13 @@ WB Rune 是一个轻量的 macOS 原生对话客户端。它连接腾讯 CodeBud
 
 > A lightweight native macOS desktop client for CodeBuddy Code CLI.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/session-dark.webp">
+  <img src="docs/images/session-light.webp" alt="WB Rune 的项目会话界面，包含左侧会话列表、右侧对话、代码块和回合用量。" width="1136">
+</picture>
+
+*界面演示。图中账号、项目、对话和回合数据均为示例。*
+
 ## 它解决什么问题
 
 如果日常只需要对话、切换模型和回看项目会话，启动完整的桌面 IDE 或工作台会带进许多额外功能。WB Rune 把这些日常操作放进一个小窗口。CLI 继续负责登录、模型请求和 Agent 工具，使用者可以用自己的 CodeBuddy 账号。
